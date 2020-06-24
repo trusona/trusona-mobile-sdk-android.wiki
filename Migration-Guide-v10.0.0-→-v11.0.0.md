@@ -2,42 +2,52 @@ This document is meant to help you migrate your android mobile application to Tr
 
 # Before You Start
 
-## Upgrade to the 11.0.0 version
+## Upgrade to the `11.0.0` version
 
-Before you start the upgrade, make sure to upgrade to the 11.0.0 version. This will make sure that you are building against the most recent Trusona Android SDK available.
+Before you start the upgrade, make sure to upgrade to the `10.0.0` version. This will make sure that you are building against the most recent Trusona Android SDK available.
 
 # Review existing implementation
 
 ## Remove deprecated functionality
 
-With the 11.0.0 version, some methods related to the Trusonafication handling were deprecated and developers need to update their implementation accordingly. The deprecated methods are:
+The following methods related to the Trusonafication handling have been deprecated:
+
+- `public Disposable monitorForPendingTrusonafication(@NonNull TrusonaficationHandler trusonaficationHandler)` - can be replaced by using the `startTrusonaficationActivityForPolling` which receives an instance of `AppCompatActivity` in charge to start the activity for result. 
+
+- `public Disposable monitorForPendingTrusonafication(@NonNull TrusonaficationHandler trusonaficationHandler)` - can be replaced by using the `startTrusonaficationActivityForPolling` which receives an instance of `AppCompatActivity` in charge to start the activity for result. 
 
 ```java
 @Deprecated
-  public Disposable monitorForPendingTrusonafication(@NonNull TrusonaficationHandler trusonaficationHandler)
+public Disposable monitorForPendingTrusonafication(@NonNull TrusonaficationHandler trusonaficationHandler)
 
 @Deprecated
-  public void stopPendingTrusonaficationsMonitor()
+public void stopPendingTrusonaficationsMonitor()
 
 @Deprecated
-  public Disposable handleTrusonafication(@NonNull TrusonaficationHandler trusonaficationHandler)
+public Disposable handleTrusonafication(@NonNull TrusonaficationHandler trusonaficationHandler)
 ```
 
-Also the interface `TrusonaficationHandler` is deprecated as well, including the new `TrusonaficationUICustomizations` as the new mechanism for UI customizations.
+
+
+Also the interface `TrusonaficationHandler` is deprecated as well and has been replaced by the `TrusonaficationUICustomizations` interface which is the new mechanism for UI customizations.
 
 # Include new Implementation
 
 ## Trusonafication handling updates
 
-The version 11.0.0 of the Trusona android SDK now uses [The Activity Result Mechanism](https://developer.android.com/training/basics/intents/result) to process a Trusonafication, internally `TrusonaficationActivity` is called, which implements the functionality for `User Presence`, `Scanning Driver's Licenses` based on the given configuration.
-At the end of the process, `setResult()` will be called from the `TrusonaficationActivity`.
-If you want to make sure your application will receive the result, you’d have to implement the method called `onActivityResult` in the activity which interacts directly with the SDK. 
+The version `11.0.0` of the Trusona android SDK now uses [The Activity Result Mechanism](https://developer.android.com/training/basics/intents/result) to process a Trusonafication. 
+
+Internally the `TrusonaficationActivity` is called, which implements the functionality for `User Presence` and `Scanning Driver's Licenses` based on the given configuration. 
+
+At the end of the process, `setResult()` will be called from the `TrusonaficationActivity`. To ensure your application will receive the result, you need to implement the `onActivityResult` method in the activity which interacts directly with the SDK. 
 
 ## Customizations updates
 
-If you wish to enable UI customizations for your Trusonafication handling process, the 11.0.0 version provides a new interface called `TrusonaficationUICustomizations` to achieve that purpose. see [customizing-the-ui](https://github.com/trusona/trusona-mobile-sdk-android#customizing-the-ui) for more details.
+If you wish to enable UI customizations for your Trusonafication handling process, you can now use a new interface called `TrusonaficationUICustomizations`. See [Customizing the UI](https://github.com/trusona/trusona-mobile-sdk-android#customizing-the-ui) for more details.
 
-## Update exiting implementation
+## Update existing implementation
+
+
 
 | Old Method                       | New Method                             |
 |----------------------------------|----------------------------------------|
