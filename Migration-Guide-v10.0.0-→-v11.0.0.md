@@ -1,4 +1,4 @@
-This document is meant to help you migrate your android mobile application to Trusona-mobile-sdk-android v11.0.0 by walking you trough the changes that this version provides.
+This document is meant to help you migrate your android mobile application to Trusona-mobile-sdk-android v11.0.0 by walking you through the improvements that this version provides.
 
 # Before You Start
 
@@ -12,24 +12,17 @@ Before you start the upgrade, make sure to upgrade to the `10.0.0` version. This
 
 The following methods related to the Trusonafication handling have been deprecated:
 
-- `public Disposable monitorForPendingTrusonafication(@NonNull TrusonaficationHandler trusonaficationHandler)` - can be replaced by using the `startTrusonaficationActivityForPolling` which receives an instance of `AppCompatActivity` in charge to start the activity for result. 
+- `monitorForPendingTrusonafication(trusonaficationHandler)` which can be replaced by using the `startTrusonaficationActivityForPolling` which receives an instance of `AppCompatActivity` in charge to start the activity for result. 
 
-- `public Disposable monitorForPendingTrusonafication(@NonNull TrusonaficationHandler trusonaficationHandler)` - can be replaced by using the `startTrusonaficationActivityForPolling` which receives an instance of `AppCompatActivity` in charge to start the activity for result. 
+- `stopPendingTrusonaficationsMonitor()` which is no longer needed (JD?)
 
-```java
-@Deprecated
-public Disposable monitorForPendingTrusonafication(@NonNull TrusonaficationHandler trusonaficationHandler)
+- `handleTrusonafication(trusonaficationHandler)` which can now be replaced by:
+  - using `pollFromCurrentActivity` for scenarios where you want to start polling for the most recent Trusonafication available
+  - using `startTrusonaficationActivity` for scenarios where you already know the Trusonafication that needs to be processed. 
 
-@Deprecated
-public void stopPendingTrusonaficationsMonitor()
+The following interface related to the Trusonafication UI has been deprecated:
 
-@Deprecated
-public Disposable handleTrusonafication(@NonNull TrusonaficationHandler trusonaficationHandler)
-```
-
-
-
-Also the interface `TrusonaficationHandler` is deprecated as well and has been replaced by the `TrusonaficationUICustomizations` interface which is the new mechanism for UI customizations.
+- `TrusonaficationHandler` which can now be replaced by the `TrusonaficationUICustomizations` interface which is the new mechanism for UI customizations.  See [Customizing the UI](https://github.com/trusona/trusona-mobile-sdk-android#customizing-the-ui) for more details.
 
 # Include new Implementation
 
@@ -41,25 +34,4 @@ Internally the `TrusonaficationActivity` is called, which implements the functio
 
 At the end of the process, `setResult()` will be called from the `TrusonaficationActivity`. To ensure your application will receive the result, you need to implement the `onActivityResult` method in the activity which interacts directly with the SDK. 
 
-## Customizations updates
-
-If you wish to enable UI customizations for your Trusonafication handling process, you can now use a new interface called `TrusonaficationUICustomizations`. See [Customizing the UI](https://github.com/trusona/trusona-mobile-sdk-android#customizing-the-ui) for more details.
-
-## Update existing implementation
-
-
-
-| Old Method                       | New Method                             |
-|----------------------------------|----------------------------------------|
-| monitorForPendingTrusonafication | startTrusonaficationActivityForPolling |
-| handleTrusonafication            | pollFromCurrentActivity                |
-|                                  | startTrusonaficationActivity           |
-
-In order to replace the old `monitorForPendingTrusonafication` method, this version SDK includes a new method called `startTrusonaficationActivityForPolling` which receives an instance of `AppCompatActivity` in charge to start the activity for result. 
-
-Aditionally, this version of the SDK provides multiple options for processing a single Trusonafication, so you might need to replace the old `handleTrusonafication` with `pollFromCurrentActivity` for scenarios where you want to start polling for the most recent Trusonafication available. On the other hand, use `startTrusonaficationActivity` for scenarios where you already know the Trusonafication that needs to be processed. 
-
 See [Processing a single trusonafication](https://github.com/trusona/trusona-mobile-sdk-android#processing-a-single-trusonafication) for more details.
-
-
-
