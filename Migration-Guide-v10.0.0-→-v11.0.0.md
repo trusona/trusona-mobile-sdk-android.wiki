@@ -14,7 +14,7 @@ The following methods related to the Trusonafication handling have been deprecat
 
 - `monitorForPendingTrusonafication(trusonaficationHandler)` which can be replaced by using the `startTrusonaficationActivityForPolling` which receives an instance of `AppCompatActivity` in charge to start the activity for result. 
 
-- `stopPendingTrusonaficationsMonitor()` which is no longer needed (JD?)
+- `stopPendingTrusonaficationsMonitor()` which is no longer needed. See [Polling for pending Trusonafications](https://github.com/trusona/trusona-mobile-sdk-android/tree/master#monitoring-for-an-in_progress-trusonafication) for more details.
 
 - `handleTrusonafication(trusonaficationHandler)` which can now be replaced by:
   - using `pollFromCurrentActivity` for scenarios where you want to start polling for the most recent Trusonafication available
