@@ -1,14 +1,15 @@
-This document is meant to help you migrate your android mobile application to Trusona-mobile-sdk-android v11.0.0 by walking you through the improvements that this version provides.
+This document will help you migrate your android mobile application from Trusona mobile SDK v10 to Trusona mobile SDK v11.
 
-# Before You Start
+## Getting started
 
-## Upgrade to the `11.0.0` version
+1. Ensure your project is currently on v10. 
+    1. Upgrade to v10 if on a previous version
+    1. Fix any compilation errors
+1. Upgrade to v11
 
-Before you start the upgrade, make sure to upgrade to the `10.0.0` version. This will make sure that you are building against the most recent Trusona Android SDK available.
+## Review existing implementation
 
-# Review existing implementation
-
-## Remove deprecated functionality
+### Remove deprecated functionality
 
 The following methods related to the Trusonafication handling have been deprecated:
 
@@ -24,9 +25,9 @@ The following interface related to the Trusonafication UI has been deprecated:
 
 - `TrusonaficationHandler` which can now be replaced by the `TrusonaficationUICustomizations` interface which is the new mechanism for UI customizations.  See [Customizing the UI](https://github.com/trusona/trusona-mobile-sdk-android#customizing-the-ui) for more details.
 
-# Include new Implementation
+## Include new Implementation
 
-## Trusonafication handling updates
+### Trusonafication handling updates
 
 The version `11.0.0` of the Trusona android SDK now uses [The Activity Result Mechanism](https://developer.android.com/training/basics/intents/result) to process a Trusonafication. 
 
